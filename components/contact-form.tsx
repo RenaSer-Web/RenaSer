@@ -46,26 +46,29 @@ export function ContactForm({
 
     setStatus("loading");
 
-    // Copia a la API propia de formularios (apimails). No frena el envío principal.
-    const copia = new FormData();
-    copia.append("form_id", "renaser_contacto");
-    copia.append("Nombre", nombre);
-    copia.append("Teléfono", telefono);
-    copia.append("email", email);
-    copia.append("Tratamiento", treatment ?? "general");
-    copia.append("Mensaje", mensaje);
-    fetch("https://apimails.gestion-ia.com.ar/api/v1/submit", {
-      method: "POST",
-      body: copia,
-      keepalive: true,
-    }).catch(() => {});
+    // 1. Envío por la API propia de formularios (apimails): guarda la consulta y manda el mail
+    const consulta = new FormData();
+    consulta.append("form_id", "renaser_contacto");
+    consulta.append("Nombre", nombre);
+    consulta.append("Teléfono", telefono);
+    consulta.append("email", email);
+    consulta.append("Tratamiento", treatment ?? "general");
+    consulta.append("Mensaje", mensaje);
 
     try {
-      const res = await fetch("/api/contacto/", {
+      let res = await fetch("https://apimails.gestion-ia.com.ar/api/v1/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ nombre, telefono, email, mensaje, treatment }),
-      });
+        body: consulta,
+      }).catch(() => null);
+
+      // 2. Respaldo: si la API no responde, el envío de siempre por Gmail
+      if (!res?.ok) {
+        res = await fetch("/api/contacto/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ nombre, telefono, email, mensaje, treatment }),
+        });
+      }
       if (!res.ok) throw new Error("bad");
       setStatus("ok");
       trackConversion("generate_lead", {
