@@ -147,7 +147,7 @@ export default function HomePage() {
         <div className="text-center">
           <span className="eyebrow">Nuestro Equipo</span>
           <h2 className="mt-2 text-3xl font-semibold text-[var(--color-forest)] md:text-4xl">
-            Los terapeutas de Rena.Ser
+            El terapeuta de Rena.Ser
           </h2>
           <p className="mx-auto mt-4 max-w-2xl text-[var(--color-ink-soft)]">
             Acompañamiento profesional, sensible y humano en tus procesos de desintoxicación, depuración y bienestar integral.
