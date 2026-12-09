@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { business, therapist, cotherapist, trustBadges, testimonials } from "@/lib/site";
+import { business, therapist, trustBadges, testimonials } from "@/lib/site";
 import { JsonLd } from "@/components/json-ld";
 import { reviewsJsonLd } from "@/lib/jsonld";
 import { ContactForm } from "@/components/contact-form";
@@ -211,58 +211,6 @@ export default function HomePage() {
               <Link href="/historia/" className="btn btn-ghost">
                 Conocé la historia
               </Link>
-            </div>
-          </div>
-        </div>
-
-        {/* Línea divisoria */}
-        <hr className="border-t border-[var(--color-line)]" />
-
-        {/* María Belén Fernández */}
-        <div className="grid items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div className="lg:order-2">
-            <CertificateCard
-              photo={cotherapist.photo}
-              name={cotherapist.name}
-              role={cotherapist.jobTitle}
-              license={cotherapist.license}
-            />
-          </div>
-          <div className="lg:order-1">
-            <span className="eyebrow">Co-terapeuta</span>
-            <h3 className="mt-2 text-3xl font-semibold text-[var(--color-forest)] md:text-4xl">
-              {cotherapist.name}
-            </h3>
-            <p className="mt-2 font-medium text-[var(--color-pine)]">
-              {cotherapist.license}
-            </p>
-            <div className="mt-6 space-y-4 text-[var(--color-ink-soft)]">
-              <p>
-                María Belén Fernández es Terapeuta Colónica, Terapeuta en Biodecodificación
-                Emocional y Consteladora Familiar. Su recorrido profesional ha estado guiado por una
-                mirada integradora del ser humano, comprendiendo que el bienestar surge del
-                equilibrio entre el cuerpo, las emociones y los vínculos.
-              </p>
-              <p>
-                Desde sus inicios sintió el profundo deseo de trabajar en sinergia entre las
-                distintas disciplinas terapéuticas que fue incorporando a lo largo de su
-                formación. Esta visión le permite acompañar a cada persona desde una perspectiva
-                amplia y respetuosa, atendiendo tanto los aspectos físicos como los emocionales y
-                sistémicos que pueden influir en los procesos de salud y transformación personal.
-              </p>
-              <p>
-                Además, se desempeña como facilitadora de procesos terapéuticos grupales, creando
-                espacios de encuentro, escucha y contención que favorecen el autoconocimiento, la
-                toma de conciencia y el desarrollo de nuevos recursos para la vida cotidiana.
-              </p>
-              <p>
-                Su propósito es acompañar a las personas en sus procesos de cambio con
-                sensibilidad, compromiso y una profunda confianza en la capacidad de transformación
-                que habita en cada ser humano.
-              </p>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <WhatsAppCta source="therapist_belen">Reservá tu sesión con Belén</WhatsAppCta>
             </div>
           </div>
         </div>

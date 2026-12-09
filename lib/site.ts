@@ -71,13 +71,6 @@ export const therapist = {
   certificate: "/certificado-maximiliano-quinta.jpg",
 } as const;
 
-export const cotherapist = {
-  name: "María Belén Fernández",
-  jobTitle: "Co-terapeuta",
-  license: "Terapeuta Colónica, Biodecodificación Emocional y Consteladora Familiar",
-  photo: "/belen.png",
-} as const;
-
 export type TreatmentSlug =
   | "terapia-colonica"
   | "limpieza-colonica"
